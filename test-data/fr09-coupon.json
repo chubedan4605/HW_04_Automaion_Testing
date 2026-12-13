@@ -1,0 +1,158 @@
+{
+  "feature": "FR-09: Discount Coupons",
+  "studentId": "23120279",
+  "applyCases": [
+    {
+      "id": "TC_FR09_01",
+      "title": "Apply fixed coupon BIGBUY above min boundary (600,000 VND)",
+      "type": "positive",
+      "category": "domain",
+      "requiresAuth": true,
+      "code": "BIGBUY",
+      "totalAmount": 600000,
+      "expectedSuccess": true,
+      "expectedDiscount": 50000,
+      "expectedFinal": 550000
+    },
+    {
+      "id": "TC_FR09_02",
+      "title": "Apply fixed coupon BIGBUY at min + 1 boundary (500,001 VND)",
+      "type": "positive",
+      "category": "boundary",
+      "requiresAuth": true,
+      "code": "BIGBUY",
+      "totalAmount": 500001,
+      "expectedSuccess": true,
+      "expectedDiscount": 50000,
+      "expectedFinal": 450001
+    },
+    {
+      "id": "TC_FR09_03",
+      "title": "Apply fixed coupon BIGBUY at exact min boundary (500,000 VND) per C3 (>=",
+      "type": "positive",
+      "category": "boundary",
+      "requiresAuth": true,
+      "code": "BIGBUY",
+      "totalAmount": 500000,
+      "expectedSuccess": true,
+      "expectedDiscount": 50000,
+      "expectedFinal": 450000,
+      "expectedBugId": "BUG-07"
+    },
+    {
+      "id": "TC_FR09_04",
+      "title": "Reject BIGBUY at min - 1 boundary (499,999 VND)",
+      "type": "negative",
+      "category": "boundary",
+      "requiresAuth": true,
+      "code": "BIGBUY",
+      "totalAmount": 499999,
+      "expectedSuccess": false,
+      "expectedErrorContains": "chưa đủ giá trị tối thiểu"
+    },
+    {
+      "id": "TC_FR09_05",
+      "title": "Apply fixed coupon VIP100 above min boundary (400,000 VND)",
+      "type": "positive",
+      "category": "domain",
+      "requiresAuth": true,
+      "code": "VIP100",
+      "totalAmount": 400000,
+      "expectedSuccess": true,
+      "expectedDiscount": 100000,
+      "expectedFinal": 300000
+    },
+    {
+      "id": "TC_FR09_06",
+      "title": "Apply lowercase coupon vip100 (case-insensitive normalization)",
+      "type": "positive",
+      "category": "edge",
+      "requiresAuth": true,
+      "code": "vip100",
+      "totalAmount": 400000,
+      "expectedSuccess": true,
+      "expectedDiscount": 100000,
+      "expectedFinal": 300000
+    },
+    {
+      "id": "TC_FR09_07",
+      "title": "Apply percent coupon SAVE10 (10%) on 500,000 VND",
+      "type": "positive",
+      "category": "domain",
+      "requiresAuth": true,
+      "code": "SAVE10",
+      "totalAmount": 500000,
+      "expectedSuccess": true,
+      "expectedDiscount": 50000,
+      "expectedFinal": 450000,
+      "expectedBugId": "BUG-06"
+    },
+    {
+      "id": "TC_FR09_08",
+      "title": "Apply percent coupon SAVE10 at exact min boundary (300,000 VND) per C3",
+      "type": "positive",
+      "category": "boundary",
+      "requiresAuth": true,
+      "code": "SAVE10",
+      "totalAmount": 300000,
+      "expectedSuccess": true,
+      "expectedDiscount": 30000,
+      "expectedFinal": 270000,
+      "expectedBugId": "BUG-07"
+    },
+    {
+      "id": "TC_FR09_09",
+      "title": "Reject SAVE10 at min - 1 boundary (299,999 VND)",
+      "type": "negative",
+      "category": "boundary",
+      "requiresAuth": true,
+      "code": "SAVE10",
+      "totalAmount": 299999,
+      "expectedSuccess": false,
+      "expectedErrorContains": "chưa đủ giá trị tối thiểu"
+    },
+    {
+      "id": "TC_FR09_10",
+      "title": "Reject expired coupon EXPIRED per C2",
+      "type": "negative",
+      "category": "domain",
+      "requiresAuth": true,
+      "code": "EXPIRED",
+      "totalAmount": 500000,
+      "expectedSuccess": false,
+      "expectedErrorContains": "đã hết hạn"
+    },
+    {
+      "id": "TC_FR09_11",
+      "title": "Reject non-existent coupon NOTEXIST99 per C1",
+      "type": "negative",
+      "category": "domain",
+      "requiresAuth": true,
+      "code": "NOTEXIST99",
+      "totalAmount": 500000,
+      "expectedSuccess": false,
+      "expectedErrorContains": "không tồn tại"
+    },
+    {
+      "id": "TC_FR09_12",
+      "title": "Reject coupon application by unauthenticated guest per C4",
+      "type": "negative",
+      "category": "edge",
+      "requiresAuth": false,
+      "code": "BIGBUY",
+      "totalAmount": 600000,
+      "expectedSuccess": false,
+      "expectedErrorContains": "Unauthorized",
+      "expectedBugId": "BUG-08"
+    }
+  ],
+  "maxUsageCase": {
+    "id": "TC_FR09_13",
+    "title": "Reject second use of single-use coupon BIGBUY after checkout per C5",
+    "type": "negative",
+    "category": "boundary",
+    "code": "BIGBUY",
+    "totalAmount": 600000,
+    "expectedErrorContains": "đã đạt giới hạn"
+  }
+}
