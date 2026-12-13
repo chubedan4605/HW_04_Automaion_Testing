@@ -14,7 +14,7 @@ test.describe('FR-01: Account Registration (Run by: 23120279)', () => {
     await expect(page.getByRole('heading', { name: 'Đăng Ký Tài Khoản' })).toBeVisible();
   });
 
-  for (const tc of testData.formCases.slice(0, 10)) {
+  for (const tc of testData.formCases) {
     test(`${tc.id} - ${tc.title}`, async ({ page, browserName }) => {
       const email =
         tc.rawEmail !== undefined
@@ -33,7 +33,7 @@ test.describe('FR-01: Account Registration (Run by: 23120279)', () => {
       await page.getByRole('button', { name: 'Đăng Ký' }).click();
 
       if (tc.expectedOutcome === 'redirect_login') {
-        await expect(page).toHaveURL(/\/login$/);
+        await expect(page).toHaveURL(/\/login$/, { timeout: 4000 });
       } else if (tc.expectedOutcome === 'password_error') {
         const errorBox = page.locator('.bg-red-100');
         await expect(errorBox).toBeVisible();
@@ -45,6 +45,34 @@ test.describe('FR-01: Account Registration (Run by: 23120279)', () => {
         const isMissing = await target.evaluate((el: HTMLInputElement) => el.validity.valueMissing);
         expect(isMissing).toBe(true);
         await expect(page).toHaveURL(/\/register$/);
+      } else if (tc.expectedOutcome === 'reject_registration') {
+        // Wait briefly for any navigation triggered by backend acceptance
+        await page.waitForTimeout(600);
+        await expect(page, `Expected SUT to reject registration (${tc.expectedBugId})`).toHaveURL(/\/register$/);
+      }
+    });
+  }
+
+  for (const specCase of testData.uiSpecChecks) {
+    test(`${specCase.id} - ${specCase.title}`, async ({ page }) => {
+      if (specCase.id === 'TC_FR01_13') {
+        const confirmPwLabel = page.locator('label', { hasText: /xác nhận mật khẩu/i });
+        await expect(
+          confirmPwLabel,
+          'SRS FR-01 requires a Confirm Password field (BUG-02)'
+        ).toBeVisible();
+      } else if (specCase.id === 'TC_FR01_14') {
+        const emailInput = fieldByLabel(page, 'Email');
+        await expect(
+          emailInput,
+          'SRS FR-01/FR-22 requires Email input to have type="email" (BUG-03)'
+        ).toHaveAttribute('type', specCase.expectedEmailType);
+
+        const submitBtn = page.getByRole('button', { name: 'Đăng Ký' });
+        await expect(
+          submitBtn,
+          'SRS FR-21 requires positive submit button to use blue styling (BUG-05)'
+        ).toHaveClass(new RegExp(specCase.expectedButtonClass));
       }
     });
   }
