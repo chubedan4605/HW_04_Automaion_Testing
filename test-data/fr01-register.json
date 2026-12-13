@@ -1,0 +1,164 @@
+{
+  "feature": "FR-01: Account Registration",
+  "studentId": "23120279",
+  "formCases": [
+    {
+      "id": "TC_FR01_01",
+      "title": "Valid registration with exact 8-char strong password (boundary = 8)",
+      "type": "positive",
+      "category": "boundary",
+      "name": "Nguyen Van A",
+      "emailPrefix": "valid_b8",
+      "emailDomain": "@eshop-test.com",
+      "password": "Abcd123!",
+      "expectedOutcome": "redirect_login",
+      "expectedBugId": "BUG-01"
+    },
+    {
+      "id": "TC_FR01_02",
+      "title": "Valid registration with 12-char strong password containing @",
+      "type": "positive",
+      "category": "domain",
+      "name": "Tran Thi B",
+      "emailPrefix": "valid_d12",
+      "emailDomain": "@eshop-test.com",
+      "password": "StrongPass1@",
+      "expectedOutcome": "redirect_login",
+      "expectedBugId": "BUG-01"
+    },
+    {
+      "id": "TC_FR01_03",
+      "title": "Reject 7-char password (below min boundary 8)",
+      "type": "negative",
+      "category": "boundary",
+      "name": "Le Van C",
+      "emailPrefix": "short_b7",
+      "emailDomain": "@eshop-test.com",
+      "password": "Abc123!",
+      "expectedOutcome": "password_error",
+      "expectedErrorContains": "Mật khẩu quá yếu"
+    },
+    {
+      "id": "TC_FR01_04",
+      "title": "Reject password missing uppercase letter",
+      "type": "negative",
+      "category": "domain",
+      "name": "Pham Thi D",
+      "emailPrefix": "noupper",
+      "emailDomain": "@eshop-test.com",
+      "password": "abcdef1!",
+      "expectedOutcome": "password_error",
+      "expectedErrorContains": "Mật khẩu quá yếu"
+    },
+    {
+      "id": "TC_FR01_05",
+      "title": "Reject password missing lowercase letter",
+      "type": "negative",
+      "category": "domain",
+      "name": "Hoang Van E",
+      "emailPrefix": "nolower",
+      "emailDomain": "@eshop-test.com",
+      "password": "ABCDEF1!",
+      "expectedOutcome": "password_error",
+      "expectedErrorContains": "Mật khẩu quá yếu"
+    },
+    {
+      "id": "TC_FR01_06",
+      "title": "Reject password missing numeric digit",
+      "type": "negative",
+      "category": "domain",
+      "name": "Vu Thi F",
+      "emailPrefix": "nodigit",
+      "emailDomain": "@eshop-test.com",
+      "password": "Abcdefg!",
+      "expectedOutcome": "password_error",
+      "expectedErrorContains": "Mật khẩu quá yếu"
+    },
+    {
+      "id": "TC_FR01_07",
+      "title": "Reject password missing special character",
+      "type": "negative",
+      "category": "domain",
+      "name": "Do Van G",
+      "emailPrefix": "nospecial",
+      "emailDomain": "@eshop-test.com",
+      "password": "Abcdef12",
+      "expectedOutcome": "password_error",
+      "expectedErrorContains": "Mật khẩu quá yếu"
+    },
+    {
+      "id": "TC_FR01_08",
+      "title": "Reject empty Full Name (required field)",
+      "type": "negative",
+      "category": "boundary",
+      "name": "",
+      "emailPrefix": "emptyname",
+      "emailDomain": "@eshop-test.com",
+      "password": "Abcd123!",
+      "expectedOutcome": "html5_required",
+      "missingField": "name"
+    },
+    {
+      "id": "TC_FR01_09",
+      "title": "Reject empty Email (required field)",
+      "type": "negative",
+      "category": "boundary",
+      "name": "Nguyen Van H",
+      "emailPrefix": "",
+      "emailDomain": "",
+      "password": "Abcd123!",
+      "expectedOutcome": "html5_required",
+      "missingField": "email"
+    },
+    {
+      "id": "TC_FR01_10",
+      "title": "Reject empty Password (required field)",
+      "type": "negative",
+      "category": "boundary",
+      "name": "Nguyen Van I",
+      "emailPrefix": "emptypw",
+      "emailDomain": "@eshop-test.com",
+      "password": "",
+      "expectedOutcome": "html5_required",
+      "missingField": "password"
+    },
+    {
+      "id": "TC_FR01_11",
+      "title": "Reject invalid email format without @ domain",
+      "type": "negative",
+      "category": "domain",
+      "name": "Nguyen Van J",
+      "rawEmail": "invalid-email-no-domain",
+      "password": "Abcd123 ",
+      "expectedOutcome": "reject_registration",
+      "expectedBugId": "BUG-03"
+    },
+    {
+      "id": "TC_FR01_12",
+      "title": "Reject duplicate email already registered in system",
+      "type": "negative",
+      "category": "edge",
+      "name": "Duplicate User",
+      "rawEmail": "test@eshop.com",
+      "password": "Abcd123 ",
+      "expectedOutcome": "reject_registration",
+      "expectedBugId": "BUG-04"
+    }
+  ],
+  "uiSpecChecks": [
+    {
+      "id": "TC_FR01_13",
+      "title": "Verify Confirm Password field exists per FR-01 SRS",
+      "type": "spec_ui",
+      "expectedBugId": "BUG-02"
+    },
+    {
+      "id": "TC_FR01_14",
+      "title": "Verify Email input type='email' and positive submit button color per FR-21/FR-22",
+      "type": "spec_ui",
+      "expectedEmailType": "email",
+      "expectedButtonClass": "bg-blue",
+      "expectedBugId": "BUG-03, BUG-05"
+    }
+  ]
+}
