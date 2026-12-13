@@ -1,6 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
+import { captureBugEvidenceOnFailure } from '../helpers/bug-evidence';
 
 const dataPath = path.resolve(__dirname, '../test-data/fr09-coupon.json');
 const testData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
@@ -17,6 +18,9 @@ async function loginAsCustomer(page: Page, email: string, password: string) {
 }
 
 test.describe('FR-09: Discount Coupons (Run by: 23120279)', () => {
+  test.afterEach(async ({ page }, testInfo) => {
+    await captureBugEvidenceOnFailure(page, testInfo);
+  });
   for (const tc of testData.applyCases) {
     test(`${tc.id} - ${tc.title}`, async ({ page }) => {
       if (tc.requiresAuth) {

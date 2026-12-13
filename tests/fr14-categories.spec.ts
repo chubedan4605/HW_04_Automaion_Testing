@@ -1,6 +1,7 @@
 import { test, expect, Page, APIRequestContext } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
+import { captureBugEvidenceOnFailure } from '../helpers/bug-evidence';
 
 const dataPath = path.resolve(__dirname, '../test-data/fr14-categories.json');
 const testData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
@@ -35,6 +36,9 @@ async function cleanupCategoryById(request: APIRequestContext, id: number | null
 }
 
 test.describe('FR-14: Category Management CRUD (Run by: 23120279)', () => {
+  test.afterEach(async ({ page }, testInfo) => {
+    await captureBugEvidenceOnFailure(page, testInfo);
+  });
   test(`${testData.lifecycleCases.readSeeded.id} - ${testData.lifecycleCases.readSeeded.title}`, async ({
     page,
   }) => {

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
+import { captureBugEvidenceOnFailure } from '../helpers/bug-evidence';
 
 const dataPath = path.resolve(__dirname, '../test-data/fr01-register.json');
 const testData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
@@ -12,6 +13,10 @@ test.describe('FR-01: Account Registration (Run by: 23120279)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/register');
     await expect(page.getByRole('heading', { name: 'Đăng Ký Tài Khoản' })).toBeVisible();
+  });
+
+  test.afterEach(async ({ page }, testInfo) => {
+    await captureBugEvidenceOnFailure(page, testInfo);
   });
 
   for (const tc of testData.formCases) {
