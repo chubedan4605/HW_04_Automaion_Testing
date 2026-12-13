@@ -1,0 +1,116 @@
+{
+  "feature": "FR-14: Category Management (Admin CRUD)",
+  "studentId": "23120279",
+  "adminUrl": "http://localhost:5174",
+  "apiUrl": "http://localhost:3000/api",
+  "seededCategories": ["Điện thoại", "Laptop", "Phụ kiện"],
+  "createCases": [
+    {
+      "id": "TC_FR14_02",
+      "title": "Create standard Vietnamese category name",
+      "type": "positive",
+      "category": "domain",
+      "name": "Đồng hồ thông minh",
+      "uniqueSuffix": true,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_03",
+      "title": "Create category with 1-character name (min length boundary = 1)",
+      "type": "positive",
+      "category": "boundary",
+      "name": "Z",
+      "uniqueSuffix": false,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_04",
+      "title": "Create category with 50-character name (mid boundary)",
+      "type": "positive",
+      "category": "boundary",
+      "name": "Danh muc san pham dien tu cao cap chinh hang 2026!",
+      "uniqueSuffix": false,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_05",
+      "title": "Create category with 255-character name (upper boundary = 255)",
+      "type": "positive",
+      "category": "boundary",
+      "nameLength": 255,
+      "namePrefix": "CAT255_",
+      "uniqueSuffix": false,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_06",
+      "title": "Create category with special characters and punctuation",
+      "type": "positive",
+      "category": "domain",
+      "name": "Âm thanh & Tai nghe (2026) - Pro",
+      "uniqueSuffix": true,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_07",
+      "title": "Create category with alphanumeric digits",
+      "type": "positive",
+      "category": "domain",
+      "name": "5G Devices 2026",
+      "uniqueSuffix": true,
+      "expectCreated": true
+    },
+    {
+      "id": "TC_FR14_08",
+      "title": "Create category with XSS payload and verify safe text escaping",
+      "type": "edge",
+      "category": "security",
+      "name": "<img src=x onerror=alert(1)>",
+      "uniqueSuffix": false,
+      "expectCreated": true,
+      "checkNoDialog": true
+    },
+    {
+      "id": "TC_FR14_11",
+      "title": "Reject empty category name per FR-14 SRS (boundary = 0)",
+      "type": "negative",
+      "category": "boundary",
+      "name": "",
+      "uniqueSuffix": false,
+      "expectCreated": false,
+      "expectedBugId": "BUG-10"
+    },
+    {
+      "id": "TC_FR14_12",
+      "title": "Reject whitespace-only category name per FR-14 SRS",
+      "type": "negative",
+      "category": "boundary",
+      "name": "   ",
+      "uniqueSuffix": false,
+      "expectCreated": false,
+      "expectedBugId": "BUG-10"
+    }
+  ],
+  "lifecycleCases": {
+    "readSeeded": {
+      "id": "TC_FR14_01",
+      "title": "Admin views seeded category list and table structure"
+    },
+    "deleteCategory": {
+      "id": "TC_FR14_09",
+      "title": "Admin deletes a category and confirms removal after reload",
+      "name": "Danh muc tam xoa"
+    },
+    "persistAfterReload": {
+      "id": "TC_FR14_10",
+      "title": "Created category persists in database after page reload",
+      "name": "Danh muc ben vung"
+    },
+    "nonAdminRbac": {
+      "id": "TC_FR14_13",
+      "title": "Reject category creation by non-admin user JWT per FR-12/SEC-03",
+      "name": "Unauthorized Category",
+      "expectedBugId": "BUG-11"
+    }
+  }
+}
