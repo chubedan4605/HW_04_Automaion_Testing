@@ -1,0 +1,20 @@
+{
+  "name": "hw04-automation-23120279",
+  "version": "1.0.0",
+  "description": "HW04 AI-First Automation Testing for EShop SUT (FR-01, FR-09, FR-14) - Student 23120279",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:fr01": "playwright test tests/fr01-register.spec.ts",
+    "test:fr09": "playwright test tests/fr09-coupon.spec.ts",
+    "test:fr14": "playwright test tests/fr14-categories.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
