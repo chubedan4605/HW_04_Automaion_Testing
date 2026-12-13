@@ -63,4 +63,45 @@ test.describe('FR-09: Discount Coupons (Run by: 23120279)', () => {
       }
     });
   }
+
+  test(`${testData.maxUsageCase.id} - ${testData.maxUsageCase.title}`, async ({
+    page,
+    request,
+    browserName,
+  }) => {
+    const mc = testData.maxUsageCase;
+    const uniqueEmail = `coupon_c5_${browserName}_${Date.now()}@eshop-test.com`;
+    const password = 'Test1234!';
+
+    const regRes = await request.post('http://localhost:3000/api/register', {
+      data: { name: 'Coupon Limit Tester', email: uniqueEmail, password },
+    });
+    expect(regRes.status()).toBe(200);
+
+    await loginAsCustomer(page, uniqueEmail, password);
+    await page.goto('/checkout');
+
+    // First use: apply BIGBUY and complete checkout
+    await page.locator('input[type="number"]').fill(String(mc.totalAmount));
+    await page.getByPlaceholder('Nhập mã giảm giá...').fill(mc.code);
+    await page.getByRole('button', { name: 'Áp dụng' }).click();
+    await expect(page.locator('.text-green-700')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
+    await expect(page.getByRole('heading', { name: 'Thanh toán thành công!' })).toBeVisible();
+
+    // Second use: attempt to reuse single-use coupon BIGBUY
+    await page.goto('/checkout');
+    await page.locator('input[type="number"]').fill(String(mc.totalAmount));
+    await page.getByPlaceholder('Nhập mã giảm giá...').fill(mc.code);
+    const secondResPromise = page.waitForResponse(
+      (res) => res.url().includes('/api/apply-coupon') && res.request().method() === 'POST'
+    );
+    await page.getByRole('button', { name: 'Áp dụng' }).click();
+    const secondRes = await secondResPromise;
+
+    expect(secondRes.status()).toBe(400);
+    await expect(page.locator('p.text-red-600')).toBeVisible();
+    await expect(page.locator('p.text-red-600')).toContainText(mc.expectedErrorContains);
+  });
 });
