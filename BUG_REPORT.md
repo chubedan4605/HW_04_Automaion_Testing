@@ -11,18 +11,18 @@
 
 ## Summary Table
 
-| Bug ID | Feature | Severity | Title | Failing Test Case(s) | Screenshot Evidence |
+| Bug ID | Feature | Severity | Title | GitHub Issue | Screenshot Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **BUG-01** | FR-01 | Critical | Password validation regex requires whitespace (`\s`) instead of special characters (`@$!%*?&`), rejecting valid strong passwords | `TC_FR01_01`, `TC_FR01_02` | `bug-screenshots/TC_FR01_01.png` |
-| **BUG-02** | FR-01 | High | Registration form is missing the mandatory "Xác nhận mật khẩu" (Confirm Password) field | `TC_FR01_13` | `bug-screenshots/TC_FR01_13.png` |
-| **BUG-03** | FR-01 | High | Email input uses `type="text"` instead of `type="email"` and accepts invalid email formats without `@` | `TC_FR01_11`, `TC_FR01_14` | `bug-screenshots/TC_FR01_11.png` |
-| **BUG-04** | FR-01 | High | System allows registering duplicate accounts with an already-existing email (`test@eshop.com`) | `TC_FR01_12` | `bug-screenshots/TC_FR01_12.png` |
-| **BUG-05** | FR-01 | Low | Registration submit button uses red danger styling (`bg-red-500`) instead of positive blue (`bg-blue-*`) per FR-21 | `TC_FR01_14` | `bug-screenshots/TC_FR01_14.png` |
-| **BUG-06** | FR-09 | Critical | Percent coupon formula computes `total * (1 - discount_value)` instead of `total * discount_value / 100`, causing massive negative discounts | `TC_FR09_07` | `bug-screenshots/TC_FR09_07.png` |
-| **BUG-07** | FR-09 | High | Minimum order threshold check uses strict `>` instead of `>=`, rejecting valid coupons at exact boundary (`300,000 ₫`, `500,000 ₫`) | `TC_FR09_03`, `TC_FR09_08` | `bug-screenshots/TC_FR09_03.png` |
-| **BUG-08** | FR-09 | High | `POST /api/apply-coupon` lacks JWT authentication check (violates C4), allowing unauthenticated guests to apply coupons | `TC_FR09_12` | `bug-screenshots/TC_FR09_12.png` |
-| **BUG-10** | FR-14 | Medium | Admin Category CRUD accepts empty (`""`) and whitespace-only (`"   "`) category names without validation | `TC_FR14_11`, `TC_FR14_12` | `bug-screenshots/TC_FR14_11.png` |
-| **BUG-11** | FR-14 | Critical | Category write endpoints (`POST/PUT/DELETE /api/categories`) fail to verify `role === 'admin'`, allowing normal users to create/delete categories | `TC_FR14_13` | `bug-screenshots/TC_FR14_13.png` |
+| **BUG-01** | FR-01 | Critical | Password validation regex requires whitespace (`\s`) instead of special characters (`@$!%*?&`), rejecting valid strong passwords | [#1](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/1) | `bug-screenshots/TC_FR01_01.png` |
+| **BUG-02** | FR-01 | High | Registration form is missing the mandatory "Xác nhận mật khẩu" (Confirm Password) field | [#2](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/2) | `bug-screenshots/TC_FR01_13.png` |
+| **BUG-03** | FR-01 | High | Email input uses `type="text"` instead of `type="email"` and accepts invalid email formats without `@` | [#3](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/3) | `bug-screenshots/TC_FR01_11.png` |
+| **BUG-04** | FR-01 | High | System allows registering duplicate accounts with an already-existing email (`test@eshop.com`) | [#4](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/4) | `bug-screenshots/TC_FR01_12.png` |
+| **BUG-05** | FR-01 | Low | Registration submit button uses red danger styling (`bg-red-500`) instead of positive blue (`bg-blue-*`) per FR-21 | [#5](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/5) | `bug-screenshots/TC_FR01_14.png` |
+| **BUG-06** | FR-09 | Critical | Percent coupon formula computes `total * (1 - discount_value)` instead of `total * discount_value / 100`, causing massive negative discounts | [#6](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/6) | `bug-screenshots/TC_FR09_07.png` |
+| **BUG-07** | FR-09 | High | Minimum order threshold check uses strict `>` instead of `>=`, rejecting valid coupons at exact boundary (`300,000 ₫`, `500,000 ₫`) | [#7](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/7) | `bug-screenshots/TC_FR09_03.png` |
+| **BUG-08** | FR-09 | High | `POST /api/apply-coupon` lacks JWT authentication check (violates C4), allowing unauthenticated guests to apply coupons | [#8](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/8) | `bug-screenshots/TC_FR09_12.png` |
+| **BUG-10** | FR-14 | Medium | Admin Category CRUD accepts empty (`""`) and whitespace-only (`"   "`) category names without validation | [#9](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/9) | `bug-screenshots/TC_FR14_11.png` |
+| **BUG-11** | FR-14 | Critical | Category write endpoints (`POST/PUT/DELETE /api/categories`) fail to verify `role === 'admin'`, allowing normal users to create/delete categories | [#10](https://github.com/chubedan4605/HW_04_Automaion_Testing/issues/10) | `bug-screenshots/TC_FR14_13.png` |
 
 ---
 
