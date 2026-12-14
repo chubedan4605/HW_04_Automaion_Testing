@@ -1,0 +1,271 @@
+﻿commit 81f38830392423080e3ceb5aa7825e379dd48530
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 07:22:33 2026 +0700
+
+    docs: add Agent Skill, Main Report, AI Audit & Critique, Bug Report, PDFs, and HTML report
+
+ .agent/skills/eshop-playwright-automation/SKILL.md |  73 ++++++
+ AI_AUDIT_AND_CRITIQUE.md                           |  66 +++++
+ AI_AUDIT_AND_CRITIQUE.pdf                          | Bin 0 -> 112641 bytes
+ BUG_REPORT.md                                      | 137 +++++++++++
+ BUG_REPORT.pdf                                     | Bin 0 -> 186542 bytes
+ MAIN_REPORT.md                                     |  92 +++++++
+ MAIN_REPORT.pdf                                    | Bin 0 -> 137171 bytes
+ README.md                                          |  64 +++++
+ bug-screenshots/TC_FR01_01.png                     | Bin 0 -> 30683 bytes
+ bug-screenshots/TC_FR01_02.png                     | Bin 0 -> 30072 bytes
+ bug-screenshots/TC_FR01_11.png                     | Bin 0 -> 18000 bytes
+ bug-screenshots/TC_FR01_12.png                     | Bin 0 -> 18000 bytes
+ bug-screenshots/TC_FR01_13.png                     | Bin 0 -> 21203 bytes
+ bug-screenshots/TC_FR01_14.png                     | Bin 0 -> 21203 bytes
+ bug-screenshots/TC_FR09_03.png                     | Bin 0 -> 29363 bytes
+ bug-screenshots/TC_FR09_07.png                     | Bin 0 -> 31654 bytes
+ bug-screenshots/TC_FR09_08.png                     | Bin 0 -> 29447 bytes
+ bug-screenshots/TC_FR09_12.png                     | Bin 0 -> 31179 bytes
+ bug-screenshots/TC_FR14_11.png                     | Bin 0 -> 24658 bytes
+ bug-screenshots/TC_FR14_12.png                     | Bin 0 -> 24701 bytes
+ bug-screenshots/TC_FR14_13.png                     | Bin 0 -> 4254 bytes
+ .../01b072a50920df528cf722a50620afd960b9fa36.md    | 173 +++++++++++++
+ .../0456723510ef02ee77d89efbc18640d60d219d75.zip   | Bin 0 -> 106176 bytes
+ .../092e558a44cb80de04db41910aea8bca2f6f4de4.png   | Bin 0 -> 30415 bytes
+ .../0a924cd6a6cc0200b803ef4f481e721d4459384a.png   | Bin 0 -> 22906 bytes
+ .../0bf369f90ac9f8b3d1c555aa331e8425c8ff649e.zip   | Bin 0 -> 15507 bytes
+ .../0d81401512b314fcec769cb53fe78a415cc6aff8.png   | Bin 0 -> 25229 bytes
+ .../14fe784548371970106a2ceb202b558238bf31b9.png   | Bin 0 -> 18000 bytes
+ .../1519f2d3bde60cb610ee26ad0721a78330dd1763.zip   | Bin 0 -> 175701 bytes
+ .../15bb7268081adb950a8512d3388c145e9a5c8041.zip   | Bin 0 -> 122323 bytes
+ .../17cd093b0051e53e7b38ae1cdaf2f3e2ac4271d0.zip   | Bin 0 -> 161062 bytes
+ .../188f94e8750942d238ba060b984673d3219de1a9.png   | Bin 0 -> 24658 bytes
+ .../1923597f396119ae27d1d0f57e9af42b43e58ef6.zip   | Bin 0 -> 253615 bytes
+ .../1a5b0421401bd855eb64bc809d67fccdb3f3edfc.zip   | Bin 0 -> 412115 bytes
+ .../208390ae43f8876a509efb052c1404d29331aec0.zip   | Bin 0 -> 222253 bytes
+ .../211b93635b7584f0ab4c4b049d4e47b4a51cbd31.zip   | Bin 0 -> 679640 bytes
+ .../21f50c6052fed8a95e2573651cc076e32acbee21.png   | Bin 0 -> 77753 bytes
+ .../22b8ba2154db78794b077b65aba1bf4669fdb261.png   | Bin 0 -> 76588 bytes
+ .../23ee32ce5ecb489ef607130edaf272be8ea576d0.png   | Bin 0 -> 69946 bytes
+ .../27330567c393513b246f61c5db73a607f997a544.zip   | Bin 0 -> 157699 bytes
+ .../2840883b278d22868b078c6d78f2b7859a41f248.zip   | Bin 0 -> 138590 bytes
+ .../2963726d44b4b9a02537b2e4704e4386aa498f68.png   | Bin 0 -> 17880 bytes
+ .../2a4cd0d2d93e368bf299494251fe40ff023ac795.zip   | Bin 0 -> 174481 bytes
+ .../2cd1760634370631922323fa19d572e4f9abb06f.zip   | Bin 0 -> 271305 bytes
+ .../2e4928ea408a51d83f5aabb15e703a4744a1a90f.png   | Bin 0 -> 25173 bytes
+ .../301e2a66e0379fc7208a3766e503fc81465e2ae3.md    | 270 +++++++++++++++++++++
+ .../324d3c3e3f1f092b03f7fa0c145a2cb1025e4118.png   | Bin 0 -> 26996 bytes
+ .../32e728abc92747bf4e8abc4baa4cb30e37adc309.zip   | Bin 0 -> 221932 bytes
+ .../3363859d1157661807fb5ef09204d0508b1da647.md    | 180 ++++++++++++++
+ .../3656154f533f8fe2fabf740c72281ac01243c12f.png   | Bin 0 -> 31058 bytes
+ .../3962edd67f29a123bb100c0719995b88d3e039bf.png   | Bin 0 -> 29276 bytes
+ .../3cc9f3d68e23786ae4e24dfd021a4c3f539fd010.png   | Bin 0 -> 73737 bytes
+ .../3f99dd655c8d4c991d88dcb3e0a6cefe402b0c5a.png   | Bin 0 -> 30428 bytes
+ .../408c3fb9cfebc9d06ebdad270ae051ab3eae39ed.zip   | Bin 0 -> 79568 bytes
+ .../43a9cc43c0f4e3afc550c6e01c0d6afe0ee0cce2.md    | 180 ++++++++++++++
+ .../4d32c8070ef6e0a6b20f6ffa6bc2855d03274ffd.png   | Bin 0 -> 19398 bytes
+ .../4e1c172e92b12771e386e876ddf644a6f1bfbdd0.png   | Bin 0 -> 53229 bytes
+ .../4e886b96e1d7747fc7895a5972ee40e90127daf6.md    | 145 +++++++++++
+ .../4f28d61b9c363f70d55e06a223e7fca22d860ee0.md    | 146 +++++++++++
+ .../531a1ecba70d96b3dd0e7a4e90c56a0080eca820.md    | 144 +++++++++++
+ .../539f751e09f9d302dc85627fb26541ff790cc9e0.zip   | Bin 0 -> 16149 bytes
+ .../587e0d9309e1ce74636c415c47cf6b923a241eb6.md    | 145 +++++++++++
+ .../5a35303b2a86453d4f5693cfcfa83ba0acc9bd6d.zip   | Bin 0 -> 79904 bytes
+ .../5aaeaa2baeec878cf5399d08e75492afa1678f31.zip   | Bin 0 -> 94356 bytes
+ .../5b09866b3acaf5174ffd9781c2eaf4b89be10714.md    | 270 +++++++++++++++++++++
+ .../5b09ee0cbddb2e7699e3bbe52fd8707d4aec8130.md    | 145 +++++++++++
+ .../5d12007f2b0efc6831c137b271e90873e18198cd.md    | 173 +++++++++++++
+ .../5f99750eae55455987d1aedba92730df63d45382.png   | Bin 0 -> 30901 bytes
+ .../5fd5fe9d1c76e6259e69ff1594aeb7d3a203ee5e.zip   | Bin 0 -> 197698 bytes
+ .../60e93edd9ff36e234da1884356b0eded4c7dc6b9.png   | Bin 0 -> 78597 bytes
+ .../634e8f4bf5eb0b4a1e03c35b54bcba93bb765265.zip   | Bin 0 -> 648959 bytes
+ .../6bd2a204040d876d6b9a19540b951770c5f559b7.zip   | Bin 0 -> 298432 bytes
+ .../6f3321bd6283be9af4a51e31e1c6621e3372b440.zip   | Bin 0 -> 230520 bytes
+ .../746f253c32fabb802ce9fb74397052b6ab89ccf6.png   | Bin 0 -> 59939 bytes
+ .../78485ad26ab49de2007fe98b0854715a58aaf5b6.png   | Bin 0 -> 4254 bytes
+ .../7c6cc4c724a6126215f50a22134398d28d5716b1.zip   | Bin 0 -> 624184 bytes
+ .../7db8bf83e1d37052609c763cea81061db723671d.png   | Bin 0 -> 28887 bytes
+ .../868d49978ba0c50f95e0624a77bf6a37d0b5ef6d.md    | 173 +++++++++++++
+ .../8937eb48077257c69f3a214c1be75259c0a1b36e.zip   | Bin 0 -> 579123 bytes
+ .../8bfeb4dca253636440924931a2fdb2b68bcffe9d.zip   | Bin 0 -> 639208 bytes
+ .../8d5826594a41bc6e1a29d4ba37f1f1b14b513afb.md    | 145 +++++++++++
+ .../8dd25e74788d469aba6a0264eccc807682f9d639.png   | Bin 0 -> 27607 bytes
+ .../919ea9e2c4d784bd5a6df9c3a8e3e3cfa30d7799.md    | 144 +++++++++++
+ .../949731a4ae9a92a6417e25b51a8dfb2d50f8fec8.zip   | Bin 0 -> 146510 bytes
+ .../9578352eb79f3f82e3fdfca343c6236735156f6e.zip   | Bin 0 -> 94714 bytes
+ .../9b4c8be39a2e8fc068e86c98018f2072db1bd1ba.md    | 144 +++++++++++
+ .../a8ddbd1147c1dc5799f6e77e23bfed7bffdfb517.md    | 144 +++++++++++
+ .../adbfdfeed44aaa33bb26396309d5de97e7c181b1.zip   | Bin 0 -> 233382 bytes
+ .../b122d73e49f30a27c8d95cecf5b5953734fe78c5.md    | 180 ++++++++++++++
+ .../b5ae2448412377726cfd6043318673bb27e2a39e.md    | 144 +++++++++++
+ .../b8dd380e30efc1ec7302657d700162bbd9ed3aea.png   | Bin 0 -> 31550 bytes
+ .../bb2c5dcfa26b883a166135a54bef5e51a2e5466b.png   | Bin 0 -> 30338 bytes
+ .../c0ab4103a87200d8ff673bb8f6849f5975631a03.zip   | Bin 0 -> 178106 bytes
+ .../c54293182a974aed651e2f85730c3fd99af37f3c.png   | Bin 0 -> 29363 bytes
+ .../c56297e3e10dad8e01bba6a22af8f0465f9b7e90.zip   | Bin 0 -> 409253 bytes
+ .../c70bdf82fcc0424b6d219677b85ac796097c1885.png   | Bin 0 -> 21203 bytes
+ .../c86927505e2751e392144e9689713716e56ea38a.md    | 134 ++++++++++
+ .../c87c2d6fd811b561527cb061fc887f13c1e86737.zip   | Bin 0 -> 177901 bytes
+ .../c9a663e51d36b309d7643c0aefcf275400e78345.md    | 270 +++++++++++++++++++++
+ .../cfb614196f03b90690d3967af0df4201888a74b4.md    | 270 +++++++++++++++++++++
+ .../d4f1e23b753758bbd75046d5e25a93085b469461.md    | 270 +++++++++++++++++++++
+ .../d5c15ebd53eeba7aede5bf3467b0bfc1efa8b378.zip   | Bin 0 -> 196698 bytes
+ .../d6a04fe46608952ed2ba2c8561a9256ef668a51c.zip   | Bin 0 -> 168002 bytes
+ .../d7a5eed98f52b3a8ab83bfb6cda4263aac918b89.png   | Bin 0 -> 5212 bytes
+ .../df1e1573d2d75d7aee9a543a0d6f60a36bcf7804.zip   | Bin 0 -> 17699 bytes
+ .../dff32c74a2b325765491a97669c938aaff87687d.zip   | Bin 0 -> 548838 bytes
+ .../e54cefb60eff8bf5524fa6c21242dcabcb6021f4.zip   | Bin 0 -> 224291 bytes
+ .../e74a83e3fa616f3f080a02d7ed7188a4f1142fc2.zip   | Bin 0 -> 214498 bytes
+ .../e7f84ca0c4b97e607f07abb2fb6049e35f0afd0a.png   | Bin 0 -> 64097 bytes
+ .../ed016272878a95b05570b77b46063859b4e4aa45.md    | 180 ++++++++++++++
+ .../eda4a897babdf7cc750e96793c122bf3dbf334b9.png   | Bin 0 -> 29447 bytes
+ .../edd2ffc6f4a833cf18b21222deb1d88e522ab03f.md    | 144 +++++++++++
+ .../f0dfe98e75de58131d65890d04295c844eeb7fba.md    | 125 ++++++++++
+ .../f282ef2ca5e4fd4058f8658d9aa5ead76a802928.png   | Bin 0 -> 69917 bytes
+ .../f8e8d6575abea741cc50ba22e518f4ddb1d277a1.md    | 270 +++++++++++++++++++++
+ .../f9f1fff43c05ef9dc34cda7e3f71df26cdabe746.md    | 173 +++++++++++++
+ .../faa62ac977b1d076a13bf7388bef61dbee053b12.png   | Bin 0 -> 76617 bytes
+ .../fd17e2b74c689df671ada77fda45cd4416704187.zip   | Bin 0 -> 159322 bytes
+ .../feff9d6b6c3469c144fac97421e612fb6662343c.md    | 125 ++++++++++
+ .../ff9654c0e4a035eed7b3256e4590b7eb64a9080e.zip   | Bin 0 -> 159236 bytes
+ .../ffcfb96c54f1b1d39f7e4ebd5fbffb69608489bb.png   | Bin 0 -> 24701 bytes
+ playwright-report/index.html                       |  49 ++++
+ .../trace/assets/codeMirrorModule-CSkp-Nts.js      |  32 +++
+ .../trace/assets/defaultSettingsView--egDycny.js   |   1 +
+ .../assets/modulepreload-polyfill-Dezn_h7o.js      |   1 +
+ .../trace/assets/settingsView-B25beNj5.js          |  14 ++
+ .../trace/assets/urlMatch-DpjG71V2.js              |   1 +
+ .../trace/assets/workbench-B9SN2Xrl.js             | 171 +++++++++++++
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ playwright-report/trace/codicon.DCmgc-ay.ttf       | Bin 0 -> 80340 bytes
+ playwright-report/trace/index.B_TqY17P.css         |   1 +
+ playwright-report/trace/index.e2SyvPxs.js          |   1 +
+ playwright-report/trace/index.html                 |  48 ++++
+ playwright-report/trace/manifest.webmanifest       |  16 ++
+ playwright-report/trace/playwright-logo.svg        |   9 +
+ playwright-report/trace/settingsView.-tCPC-qy.css  |   1 +
+ playwright-report/trace/snapshot.B_TRmHQN.js       |   1 +
+ playwright-report/trace/snapshot.html              |  11 +
+ playwright-report/trace/sw.bundle.js               |   4 +
+ playwright-report/trace/uiMode.CYhuZWit.css        |   1 +
+ playwright-report/trace/uiMode.dvQd-psC.js         |   5 +
+ playwright-report/trace/uiMode.html                |  19 ++
+ playwright-report/trace/uiModeTrace.D_UqoIMH.js    |   1 +
+ playwright-report/trace/uiModeTrace.html           |  20 ++
+ playwright-report/trace/workbench.qi5fVBrO.css     |   1 +
+ playwright-report/trace/xtermModule.kHJ-D0s7.css   |   1 +
+ scripts/export-pdfs.mjs                            | 175 +++++++++++++
+ 147 files changed, 6023 insertions(+)
+
+commit 8e935a3b7a56e2122425cfe330da220b54d786cb
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 07:16:24 2026 +0700
+
+    fix(config): clear shell HTTP proxy env vars for localhost SUT across all browsers
+
+ playwright.config.ts | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+commit f7875f949fedaef3d1bc5b956d5cec2b134fb9aa
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 07:15:27 2026 +0700
+
+    fix(config): disable Firefox system proxy for localhost Vite ports (5173/5174)
+
+ playwright.config.ts | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+commit d32fdf2beda07e9d1ee31abf966b3e0e2f17915d
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:52:09 2026 +0700
+
+    test(all): add bug-evidence screenshot hook on failure across all suites
+
+ helpers/bug-evidence.ts       | 27 +++++++++++++++++++++++++++
+ tests/fr01-register.spec.ts   |  5 +++++
+ tests/fr09-coupon.spec.ts     |  4 ++++
+ tests/fr14-categories.spec.ts |  4 ++++
+ 4 files changed, 40 insertions(+)
+
+commit a571a33dfca7eea2652d025b7cdd9c7f176e6932
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:51:45 2026 +0700
+
+    fix(fr14): stabilize admin sidebar locator, add cleanup, delete/reload, and RBAC tests
+
+ tests/fr14-categories.spec.ts | 184 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 172 insertions(+), 12 deletions(-)
+
+commit 64f6316a55557b1a45d35019f422801d122d8ccd
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:51:22 2026 +0700
+
+    test(fr14): add initial AI-generated data-driven admin category CRUD tests
+
+ test-data/fr14-categories.json | 116 +++++++++++++++++++++++++++++++++++++++++
+ tests/fr14-categories.spec.ts  |  34 ++++++++++++
+ 2 files changed, 150 insertions(+)
+
+commit 16506aadf16c21098487c6ff88c379c74ca92406
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:50:59 2026 +0700
+
+    test(fr09): add E2E max-uses-per-user (C5) boundary test with isolated user
+
+ tests/fr09-coupon.spec.ts | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+commit c93202ca34196a36ea87aab5b4c7cd132f48bb6c
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:50:41 2026 +0700
+
+    fix(fr09): fix Sign In selector, await navigation, and assert exact discount math & C4 auth
+
+ tests/fr09-coupon.spec.ts | 54 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 46 insertions(+), 8 deletions(-)
+
+commit fd88e7fb4b179ad0ba258ddfc4ea9d598a600581
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:50:18 2026 +0700
+
+    test(fr09): add initial AI-generated data-driven coupon tests
+
+ test-data/fr09-coupon.json | 158 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/fr09-coupon.spec.ts  |  28 ++++++++
+ 2 files changed, 186 insertions(+)
+
+commit 7554421a2ad6451a8d7990ab5151ced5047164b1
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:49:48 2026 +0700
+
+    test(fr01): add invalid/duplicate email and SRS UI spec assertions
+
+ tests/fr01-register.spec.ts | 32 ++++++++++++++++++++++++++++++--
+ 1 file changed, 30 insertions(+), 2 deletions(-)
+
+commit d979b3ede0b2f89ebde6821ae119a7c0da37fa05
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:49:34 2026 +0700
+
+    fix(fr01): replace fragile nth selectors with label-scoped locators and add required-field checks
+
+ tests/fr01-register.spec.ts | 36 ++++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+
+commit 473e9cf0dc6d5a3683ed772f34f04c924f063d00
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:49:10 2026 +0700
+
+    test(fr01): add initial AI-generated data-driven registration tests
+
+ test-data/fr01-register.json | 164 +++++++++++++++++++++++++++++++++++++++++++
+ tests/fr01-register.spec.ts  |  31 ++++++++
+ 2 files changed, 195 insertions(+)
+
+commit 2588a4abb00e2d9ceb9445535846eeeb95c87287
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 06:48:00 2026 +0700
+
+    chore: initialize Playwright multi-browser project and config
+
+ .gitignore           |  6 ++++++
+ package.json         | 20 +++++++++++++++++++
+ playwright.config.ts | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tsconfig.json        | 13 +++++++++++++
+ 4 files changed, 93 insertions(+)
