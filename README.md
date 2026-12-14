@@ -2,7 +2,7 @@
 
 - **Student:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
-- **Public GitHub Repository:** `https://github.com/chubedan4605/hw04-automation-23120279` *(update if repo name differs)*
+- **Public GitHub Repository:** `https://github.com/chubedan4605/HW_04_Automaion_Testing`
 - **Task 2 — Unlisted YouTube Demo Video (≥ 5 min, Vietnamese):** `<PASTE_YOUR_YOUTUBE_DEMO_LINK_HERE>`
 - **Agent Skill — YouTube Demo Video:** `<PASTE_YOUR_AGENT_SKILL_YOUTUBE_LINK_HERE>`
 
