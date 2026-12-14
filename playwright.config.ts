@@ -1,5 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Ensure local SUT traffic (localhost:3000/5173/5174) bypasses any system/shell HTTP proxy across Chromium, Firefox, and WebKit
+delete process.env.http_proxy;
+delete process.env.https_proxy;
+delete process.env.HTTP_PROXY;
+delete process.env.HTTPS_PROXY;
+process.env.NO_PROXY = 'localhost,127.0.0.1';
+
 const STUDENT_ID = '23120279';
 const RUN_TIMESTAMP_ISO = new Date().toISOString();
 
