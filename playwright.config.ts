@@ -44,7 +44,14 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        launchOptions: {
+          firefoxUserPrefs: {
+            'network.proxy.type': 0,
+          },
+        },
+      },
     },
     {
       name: 'webkit',
