@@ -1,4 +1,32 @@
-﻿commit 81f38830392423080e3ceb5aa7825e379dd48530
+﻿commit d866a3c826bdb12c4657278330741a4e84cad61f
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 10:57:24 2026 +0700
+
+    docs: link 10 GitHub Issues (#1-#10) in BUG_REPORT
+
+ BUG_REPORT.md  |  22 +++++++++++-----------
+ BUG_REPORT.pdf | Bin 186542 -> 186443 bytes
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+commit a70f6f2370cbc15b28727d51abb9127acf161d38
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 10:55:43 2026 +0700
+
+    docs: update public GitHub repository URL in README
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e07ef865cad10466429d642662d8c9fce6ef78f8
+Author: Kan Nguyen <minpro111@gmail.com>
+Date:   Mon Dec 14 07:22:33 2026 +0700
+
+    docs: export full git commit log
+
+ git-log.txt | 271 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 271 insertions(+)
+
+commit 81f38830392423080e3ceb5aa7825e379dd48530
 Author: Kan Nguyen <minpro111@gmail.com>
 Date:   Mon Dec 14 07:22:33 2026 +0700
 
